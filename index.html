@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prestige Consulting — More Booked Estimates for Contractors</title>
+  <meta name="description" content="We get qualified homeowners booked onto your calendar. Done-for-you ads, qualification, and appointment setting for roofing, solar, and remodeling contractors." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design tokens ── */
+    :root {
+      --navy:        #1F3864;
+      --navy-dark:   #16294A;
+      --accent:      #FF6B35;
+      --accent-dark: #E2551F;
+      --ink:         #1A1A1A;
+      --muted:       #5B6470;
+      --bg:          #FFFFFF;
+      --bg-alt:      #F5F7FA;
+      --success:     #2E9E5B;
+      --border:      #E2E8F0;
+    }
+
+    /* ── Reset / base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    /* ── Utilities ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section {
+      padding: 64px 0;
+    }
+    .section--alt {
+      background: var(--bg-alt);
+    }
+    .section-title {
+      font-size: clamp(26px, 5vw, 34px);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .section-sub {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+    .text-center { text-align: center; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.18s, box-shadow 0.18s;
+    }
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255,107,53,0.35);
+    }
+    .btn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .btn--lg {
+      font-size: 18px;
+      padding: 16px 36px;
+    }
+
+    /* ─────────────────────────────────────────
+       1. STICKY HEADER
+    ───────────────────────────────────────── */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.2s;
+    }
+    .header.scrolled {
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 76px;
+    }
+    .header__logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .header__logo img {
+      height: 56px;
+      width: auto;
+      display: block;
+    }
+    .header__logo-name {
+      font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--navy);
+      white-space: nowrap;
+      letter-spacing: -0.3px;
+    }
+    @media (max-width: 480px) {
+      .header__logo-name { display: none; }
+      .header__logo img { height: 44px; }
+    }
+    .header__nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+    .header__nav a {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .header__nav a:hover {
+      background: var(--bg-alt);
+      color: var(--accent);
+    }
+    .header__right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .header__phone {
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .header__phone:hover { color: var(--accent); }
+    @media (max-width: 768px) {
+      .header__nav { display: none; }
+    }
+    @media (max-width: 480px) {
+      .header__phone { display: none; }
+      .btn--header { font-size: 15px; padding: 10px 18px; }
+    }
+
+    /* ─────────────────────────────────────────
+       2. HERO
+    ───────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      padding: 80px 0 72px;
+    }
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .hero__inner { grid-template-columns: 1fr 1fr; gap: 64px; }
+      .hero { padding: 96px 0; }
+    }
+    .hero__headline {
+      font-size: clamp(34px, 6vw, 54px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero__headline span { color: var(--accent); }
+    .hero__sub {
+      font-size: 18px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 32px;
+    }
+    .hero__trust {
+      margin-top: 24px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+    }
+    .hero__trust-stars { color: #FFD166; letter-spacing: 1px; }
+    .hero__image-placeholder {
+      background: rgba(255,255,255,0.08);
+      border: 2px dashed rgba(255,255,255,0.25);
+      border-radius: 16px;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.45);
+      font-size: 14px;
+      text-align: center;
+      padding: 24px;
+    }
+
+    /* ─────────────────────────────────────────
+       3. PROBLEM
+    ───────────────────────────────────────── */
+    .problem__cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    @media (min-width: 600px) {
+      .problem__cards { grid-template-columns: repeat(3, 1fr); }
+    }
+    .problem__card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .problem__icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .problem__card p {
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .problem__closer {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--navy);
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+    }
+
+    /* ─────────────────────────────────────────
+       4. HOW IT WORKS
+    ───────────────────────────────────────── */
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 600px) {
+      .steps { grid-template-columns: repeat(3, 1fr); }
+    }
+    .step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      position: relative;
+    }
+    .step__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      border-radius: 50%;
+      margin-bottom: 16px;
+    }
+    .step__icon { font-size: 28px; margin-bottom: 12px; }
+    .step h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .step p { font-size: 15px; color: var(--muted); }
+
+    /* ─────────────────────────────────────────
+       5. WHAT YOU GET
+    ───────────────────────────────────────── */
+    .benefits__list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    @media (min-width: 600px) {
+      .benefits__list { grid-template-columns: 1fr 1fr; }
+    }
+    .benefits__list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 17px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .benefits__list li .check {
+      color: var(--success);
+      font-size: 20px;
+      flex-shrink: 0;
+      line-height: 1.4;
+    }
+
+    /* ─────────────────────────────────────────
+       6. PROOF / TESTIMONIALS
+    ───────────────────────────────────────── */
+    .proof__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 600px) {
+      .proof__grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .testimonial-card {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 28px 22px;
+      background: var(--bg);
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .testimonial-card p {
+      color: var(--muted);
+      font-size: 14px;
+      font-style: italic;
+    }
+    .proof__note {
+      text-align: center;
+      font-size: 16px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ─────────────────────────────────────────
+       7. WHY US
+    ───────────────────────────────────────── */
+    .why__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 600px) {
+      .why__grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .why__card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .why__card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .why__card p { font-size: 15px; color: var(--muted); }
+
+    /* ─────────────────────────────────────────
+       8. OFFER + RISK REVERSAL
+    ───────────────────────────────────────── */
+    .offer__box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 32px;
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .offer__box p { font-size: 17px; margin-bottom: 20px; }
+    .offer__guarantee {
+      display: inline-block;
+      background: #EAF8EF;
+      color: var(--success);
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 12px 20px;
+      margin-top: 8px;
+      border: 1px solid #B7E4CB;
+    }
+
+    /* ─────────────────────────────────────────
+       9. FAQ
+    ───────────────────────────────────────── */
+    .faq__list {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .faq__item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq__item:first-child { border-top: 1px solid var(--border); }
+    .faq__question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: color 0.15s;
+    }
+    .faq__question:hover { color: var(--accent); }
+    .faq__question:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .faq__chevron {
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: transform 0.25s;
+      color: var(--muted);
+    }
+    .faq__item.open .faq__chevron { transform: rotate(180deg); }
+    .faq__answer {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .faq__item.open .faq__answer {
+      max-height: 400px;
+      padding-bottom: 20px;
+    }
+
+    /* ─────────────────────────────────────────
+       10. FINAL CTA
+    ───────────────────────────────────────── */
+    .final-cta {
+      background: var(--navy);
+      color: #fff;
+      padding: 80px 0;
+    }
+    .final-cta .section-title { color: #fff; }
+    .final-cta__sub {
+      font-size: 18px;
+      color: rgba(255,255,255,0.8);
+      max-width: 580px;
+      margin: 0 auto 40px;
+    }
+
+    /* ── Form ── */
+    .form-wrap {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 40px 32px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    @media (max-width: 480px) {
+      .form-wrap { padding: 28px 20px; }
+    }
+    .booking-embed-placeholder {
+      border: 2px dashed rgba(255,255,255,0.3);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 520px) {
+      .form-row-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: inherit;
+      font-size: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      outline: none;
+      transition: border-color 0.18s, background 0.18s;
+      -webkit-appearance: none;
+    }
+    .form-group select option { background: var(--navy-dark); color: #fff; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.4); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.15);
+    }
+    .form-group .error-msg {
+      font-size: 13px;
+      color: #FFB3A0;
+      display: none;
+    }
+    .form-group.invalid .error-msg { display: block; }
+    .form-group.invalid input,
+    .form-group.invalid select { border-color: #FF8A75; }
+    .form-submit {
+      margin-top: 8px;
+    }
+    .form-submit .btn { width: 100%; text-align: center; font-size: 18px; padding: 16px; }
+    .form-note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      margin-top: 12px;
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 48px 24px;
+    }
+    .form-success .success-icon { font-size: 48px; margin-bottom: 16px; }
+    .form-success h3 { font-size: 24px; font-weight: 800; margin-bottom: 10px; color: #fff; }
+    .form-success p { color: rgba(255,255,255,0.75); font-size: 17px; }
+
+    /* ── Mid-page CTA band ── */
+    .mid-cta {
+      background: var(--accent);
+      padding: 48px 0;
+      text-align: center;
+    }
+    .mid-cta h2 {
+      font-size: clamp(20px, 4vw, 28px);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .mid-cta .btn {
+      background: #fff;
+      color: var(--accent);
+    }
+    .mid-cta .btn:hover {
+      background: #f5f5f5;
+      transform: translateY(-2px);
+    }
+
+    /* ─────────────────────────────────────────
+       11. FOOTER
+    ───────────────────────────────────────── */
+    .footer {
+      background: var(--navy-dark);
+      color: rgba(255,255,255,0.6);
+      padding: 40px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+    .footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    .footer a:hover { color: #fff; }
+    .footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 20px;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .footer__legal { margin-top: 12px; font-size: 13px; opacity: 0.55; }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       1. STICKY HEADER
+  ════════════════════════════════ -->
+  <header class="header" id="site-header" role="banner">
+    <div class="container">
+      <div class="header__inner">
+
+        <a href="#" class="header__logo" aria-label="Prestige Consulting home">
+          <img src="prestige-logo.jpeg" alt="" />
+          <span class="header__logo-name">Prestige Consulting</span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul class="header__nav">
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#what-you-get">What You Get</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        <div class="header__right">
+          <a class="header__phone" href="tel:9256392446">(925) 639-2446</a>
+          <a class="btn btn--header" href="https://cal.com/acconsulting/discoverycall" target="_blank" rel="noopener">Book a Free Call</a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ════════════════════════════════
+       2. HERO
+  ════════════════════════════════ -->
+  <section class="hero" aria-label="Hero">
+    <div class="container">
+      <div class="hero__inner">
+
+        <div class="hero__content">
+          <h1 class="hero__headline">
+            More Booked Estimates.<br>
+            <span>Less Chasing Bad Leads.</span>
+          </h1>
+          <p class="hero__sub">
+            We get qualified, ready-to-buy homeowners booked straight onto your calendar — confirmed and reminded so they actually show up. You just close the deal.
+          </p>
+          <a class="btn btn--lg" href="https://cal.com/acconsulting/discoverycall" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+
+          <!-- PLACEHOLDER: Replace [★ rating] with your actual rating when you have reviews -->
+          <div class="hero__trust">
+            <span class="hero__trust-stars"><!-- [★ rating] --> ★★★★★</span>
+            <span>Built for roofing, solar &amp; remodeling contractors</span>
+            <span>·</span>
+            <span>One contractor per area</span>
+          </div>
+        </div>
+
+        <!-- PLACEHOLDER: Replace with a real photo of your work or team -->
+        <div class="hero__image-placeholder" role="img" aria-label="[IMAGE: Contractor on job site or team photo]">
+          [IMAGE: Contractor on job site or team photo]
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+       3. PROBLEM
+  ════════════════════════════════ -->
+  <section class="section section--alt" aria-labelledby="problem-title">
+    <div class="container">
+      <h2 class="section-title text-center" id="problem-title">Tired of paying for "leads" that go nowhere?</h2>
+
+      <div class="problem__cards">
+        <div class="problem__card">
+          <div class="problem__icon">🗑️</div>
+          <p>You buy leads from Angi or HomeAdvisor — and so do five competitors.</p>
+        </div>
+        <div class="problem__card">
+          <div class="problem__icon">📵</div>
+          <p>Half of them never answer the phone or don't even own the home.</p>
+        </div>
+        <div class="problem__card">
+          <div class="problem__icon">🚗</div>
+          <p>Your team wastes drive time on no-shows while real jobs slip away.</p>
+        </div>
+      </div>
+
+      <p class="problem__closer">You don't need more leads. You need booked estimates with people ready to buy.</p>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+       4. HOW IT WORKS
+  ════════════════════════════════ -->
+  <section class="section" id="how-it-works" aria-labelledby="how-title">
+    <div class="container">
+      <h2 class="section-title text-center" id="how-title">How we fill your calendar</h2>
+      <p class="section-sub text-center">Three steps. All handled for you.</p>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step__num" aria-hidden="true">1</div>
+          <div class="step__icon" aria-hidden="true">📣</div>
+          <h3>We run the ads.</h3>
+          <p>Done-for-you campaigns built and managed for your area and your trade.</p>
+        </div>
+
+        <div class="step">
+          <div class="step__num" aria-hidden="true">2</div>
+          <div class="step__icon" aria-hidden="true">📅</div>
+          <h3>We qualify &amp; book.</h3>
+          <p>Every lead is screened (homeowner, in your area, real project) and booked onto your calendar — then reminded so they show.</p>
+        </div>
+
+        <div class="step">
+          <div class="step__num" aria-hidden="true">3</div>
+          <div class="step__icon" aria-hidden="true">🤝</div>
+          <h3>You close.</h3>
+          <p>You walk into estimates with people who actually want the work. That's it.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+       5. WHAT YOU GET
+  ════════════════════════════════ -->
+  <section class="section section--alt" id="what-you-get" aria-labelledby="benefits-title">
+    <div class="container">
+      <h2 class="section-title text-center" id="benefits-title">Everything handled for you</h2>
+
+      <ul class="benefits__list" role="list">
+        <li><span class="check" aria-hidden="true">✅</span> Done-for-you ad campaigns (Facebook + Google)</li>
+        <li><span class="check" aria-hidden="true">✅</span> A high-converting landing page for your offer</li>
+        <li><span class="check" aria-hidden="true">✅</span> Instant lead response + qualification</li>
+        <li><span class="check" aria-hidden="true">✅</span> Booked, confirmed estimates on your calendar</li>
+        <li><span class="check" aria-hidden="true">✅</span> Automatic reminders + no-show follow-up</li>
+        <li><span class="check" aria-hidden="true">✅</span> Simple weekly reports — booked, showed, and what's next</li>
+      </ul>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+       MID-PAGE CTA BAND
+  ════════════════════════════════ -->
+  <div class="mid-cta" role="complementary" aria-label="Call to action">
+    <div class="container">
+      <h2>Ready to stop chasing leads?</h2>
+      <a class="btn" href="https://cal.com/acconsulting/discoverycall" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════
+       6. PROOF / TESTIMONIALS
+  ════════════════════════════════ -->
+  <section class="section" aria-labelledby="proof-title">
+    <div class="container">
+      <h2 class="section-title text-center" id="proof-title">What contractors say</h2>
+
+      <div class="proof__grid">
+        <!-- PLACEHOLDER: Replace each card with a real testimonial: name, company, city, result -->
+        <div class="testimonial-card">
+          <p>[TESTIMONIAL 1 — name, company, city, result]</p>
+        </div>
+        <div class="testimonial-card">
+          <p>[TESTIMONIAL 2 — name, company, city, result]</p>
+        </div>
+        <div class="testimonial-card">
+          <p>[TESTIMONIAL 3 — name, company, city, result]</p>
+        </div>
+      </div>
+
+      <!-- PLACEHOLDER: Remove this note once you have real testimonials -->
+      <p class="proof__note">We're onboarding our founding clients now — your results become our case studies.</p>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+       7. WHY US
+  ════════════════════════════════ -->
+  <section class="section section--alt" aria-labelledby="why-title">
+    <div class="container">
+      <h2 class="section-title text-center" id="why-title">Why contractors pick us</h2>
+
+      <div class="why__grid">
+        <div class="why__card">
+          <h3>🔒 One contractor per area.</h3>
+          <p>We never run the same offer for your competitor down the street.</p>
+        </div>
+        <div class="why__card">
+          <h3>📆 Appointments, not impressions.</h3>
+          <p>You can see every booked estimate on your calendar — no vanity metrics.</p>
+        </div>
+        <div class="why__card">
+          <h3>🏠 You own everything.</h3>
+          <p>The ad account, the leads, the page — all yours.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+       8. OFFER + RISK REVERSAL
+  ════════════════════════════════ -->
+  <section class="section" aria-labelledby="offer-title">
+    <div class="container">
+      <h2 class="section-title text-center" id="offer-title">Simple, straight-forward, low-risk</h2>
+
+      <div class="offer__box">
+        <p>
+          We build and manage everything for a flat monthly fee. You control your ad budget directly.
+          No long lock-in — just a 90-day window to let the campaigns optimize.
+        </p>
+        <!-- PLACEHOLDER: Remove or customize this guarantee line to match your actual terms -->
+        <div class="offer__guarantee">
+          🛡️ Optional guarantee: Get a set number of booked estimates in your first 30 days,
+          or your next month is free. We only win when you do.
+          <br><em style="font-weight:400;font-size:13px;">[adjust to your terms]</em>
+        </div>
+        <br />
+        <a class="btn" href="https://cal.com/acconsulting/discoverycall" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+       9. FAQ
+  ════════════════════════════════ -->
+  <section class="section section--alt" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <h2 class="section-title text-center" id="faq-title">Frequently asked questions</h2>
+
+      <div class="faq__list" role="list">
+
+        <div class="faq__item" role="listitem">
+          <button class="faq__question" aria-expanded="false" aria-controls="faq-1">
+            How fast can we start?
+            <span class="faq__chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq__answer" id="faq-1" role="region">
+            Usually live within 3–5 business days of signing.
+          </div>
+        </div>
+
+        <div class="faq__item" role="listitem">
+          <button class="faq__question" aria-expanded="false" aria-controls="faq-2">
+            Do I need a big ad budget?
+            <span class="faq__chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq__answer" id="faq-2" role="region">
+            Most contractors start at $1,500–$3,000/month in ad spend, paid directly by you. One closed job typically covers months of it.
+          </div>
+        </div>
+
+        <div class="faq__item" role="listitem">
+          <button class="faq__question" aria-expanded="false" aria-controls="faq-3">
+            What if it doesn't work?
+            <span class="faq__chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq__answer" id="faq-3" role="region">
+            <!-- PLACEHOLDER: Adjust the guarantee details to match your actual terms -->
+            There's a 90-day optimization window, and we can include a booked-appointment guarantee. [adjust to your terms]
+          </div>
+        </div>
+
+        <div class="faq__item" role="listitem">
+          <button class="faq__question" aria-expanded="false" aria-controls="faq-4">
+            Will you work with my competitors?
+            <span class="faq__chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq__answer" id="faq-4" role="region">
+            No — one contractor per trade, per area.
+          </div>
+        </div>
+
+        <div class="faq__item" role="listitem">
+          <button class="faq__question" aria-expanded="false" aria-controls="faq-5">
+            Who closes the deals?
+            <span class="faq__chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq__answer" id="faq-5" role="region">
+            You do. We get qualified estimates on your calendar; your team does what it's great at.
+          </div>
+        </div>
+
+        <div class="faq__item" role="listitem">
+          <button class="faq__question" aria-expanded="false" aria-controls="faq-6">
+            What does it cost?
+            <span class="faq__chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq__answer" id="faq-6" role="region">
+            A flat monthly management fee plus your ad spend. Book a call and we'll give you exact numbers for your market.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+       10. FINAL CTA + FORM
+  ════════════════════════════════ -->
+  <section class="final-cta" id="book" aria-labelledby="final-cta-title">
+    <div class="container text-center">
+      <h2 class="section-title" id="final-cta-title">Ready for a calendar full of real estimates?</h2>
+      <p class="final-cta__sub">
+        Book a free strategy call. We'll look at your market, show you what's possible, and you decide — no pressure.
+      </p>
+
+      <!-- BOOKING_EMBED -->
+      <div style="max-width:720px;margin:0 auto 32px;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.2);">
+        <iframe
+          src="https://cal.com/acconsulting/discoverycall"
+          width="100%"
+          height="600"
+          frameborder="0"
+          title="Book a free strategy call"
+          loading="lazy"
+          style="display:block;border:none;"
+        ></iframe>
+      </div>
+
+      <!-- Contact form (fallback if booking widget doesn't load) -->
+      <div class="form-wrap" role="form" aria-label="Or send us a message directly">
+
+        <div class="form-success" id="form-success" aria-live="polite" aria-atomic="true">
+          <div class="success-icon" aria-hidden="true">🎉</div>
+          <h3>Thanks — you're on the list!</h3>
+          <p>We'll reach out within one business day to confirm your strategy call.</p>
+        </div>
+
+        <form id="contact-form" novalidate>
+          <div class="form-grid form-row-2">
+            <div class="form-group" id="group-name">
+              <label for="name">Full Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name"
+                     placeholder="Jane Smith" required aria-required="true"
+                     aria-describedby="name-error" />
+              <span class="error-msg" id="name-error" role="alert">Please enter your name.</span>
+            </div>
+            <div class="form-group" id="group-company">
+              <label for="company">Company</label>
+              <input type="text" id="company" name="company" autocomplete="organization"
+                     placeholder="Smith Roofing LLC" />
+            </div>
+          </div>
+
+          <div class="form-grid form-row-2" style="margin-top:16px">
+            <div class="form-group" id="group-phone">
+              <label for="phone">Phone <span aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel"
+                     placeholder="(555) 000-0000" required aria-required="true"
+                     aria-describedby="phone-error" />
+              <span class="error-msg" id="phone-error" role="alert">Please enter your phone number.</span>
+            </div>
+            <div class="form-group" id="group-email">
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email"
+                     placeholder="jane@smithroofing.com" required aria-required="true"
+                     aria-describedby="email-error" />
+              <span class="error-msg" id="email-error" role="alert">Please enter a valid email.</span>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-top:16px">
+            <div class="form-group" id="group-trade">
+              <label for="trade">Your Trade</label>
+              <select id="trade" name="trade" aria-label="Select your trade">
+                <option value="">— Select your trade —</option>
+                <option value="roofing">Roofing / Exterior</option>
+                <option value="solar">Solar</option>
+                <option value="kitchen-bath">Kitchen / Bath Remodel</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-top:16px">
+            <div class="form-group">
+              <label for="jobs">Roughly how many more jobs/month do you want? <em style="font-weight:400;font-size:13px;">(optional)</em></label>
+              <input type="text" id="jobs" name="jobs" placeholder="e.g. 5–10 more roofing jobs" />
+            </div>
+          </div>
+
+          <div class="form-submit" style="margin-top:24px">
+            <!-- PLACEHOLDER: Replace action="#" with your form endpoint (Netlify forms, Formspree, GoHighLevel, etc.) -->
+            <button type="submit" class="btn">Book My Free Strategy Call</button>
+          </div>
+          <p class="form-note">No spam. We'll only reach out about your strategy call.</p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════
+       11. FOOTER
+  ════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__links">
+        <!-- PLACEHOLDER: Replace Prestige Consulting, [PHONE], [EMAIL] -->
+        <span>Prestige Consulting</span>
+        <a href="tel:9256392446">(925) 639-2446</a>
+        <a href="mailto:aaron3534@outlook.com">aaron3534@outlook.com</a>
+      </div>
+      <!-- PLACEHOLDER: Replace 2026 and Prestige Consulting -->
+      <div>© 2026 Prestige Consulting. Results vary and are not guaranteed.</div>
+      <div class="footer__legal">This page is for informational purposes only.</div>
+    </div>
+  </footer>
+
+
+  <!-- ════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════ -->
+  <script>
+    // ── Sticky header shadow on scroll ──
+    const header = document.getElementById('site-header');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // ── FAQ accordion ──
+    document.querySelectorAll('.faq__question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq__item');
+        const isOpen = item.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.faq__item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq__question').setAttribute('aria-expanded', 'false');
+        });
+        // Toggle clicked
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // ── Form validation + success state ──
+    const form = document.getElementById('contact-form');
+    const successBox = document.getElementById('form-success');
+
+    function validateField(id, groupId, check) {
+      const group = document.getElementById(groupId);
+      const input = document.getElementById(id);
+      const valid = check(input.value.trim());
+      group.classList.toggle('invalid', !valid);
+      input.setAttribute('aria-invalid', String(!valid));
+      return valid;
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const nameOk  = validateField('name',  'group-name',  v => v.length > 0);
+      const phoneOk = validateField('phone', 'group-phone', v => /[\d\s\-()+]{7,}/.test(v));
+      const emailOk = validateField('email', 'group-email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+
+      if (!nameOk || !phoneOk || !emailOk) {
+        // Focus first invalid field
+        const first = form.querySelector('[aria-invalid="true"]');
+        if (first) first.focus();
+        return;
+      }
+
+      // ── PLACEHOLDER: Replace this block with your real form submission ──
+      // e.g. fetch('/api/submit', { method:'POST', body: new FormData(form) })
+      //      .then(() => showSuccess());
+      // For now, simulate success:
+      form.style.display = 'none';
+      successBox.style.display = 'block';
+    });
+
+    // Clear invalid state on input
+    form.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('input', () => {
+        const group = el.closest('.form-group');
+        if (group) group.classList.remove('invalid');
+      });
+    });
+  </script>
+
+</body>
+</html>
